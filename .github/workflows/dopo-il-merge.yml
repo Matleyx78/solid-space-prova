@@ -1,0 +1,28 @@
+name: Dopo il merge
+
+# A merge here can satisfy the dependencies of packages of
+# prova-orchestratore: start its liberati.yml, which writes the submodule line
+# and starts the free issues (tecnigrafo#1174, G19). Harmless when nothing
+# waits. LIBERATI_TOKEN can only start workflows of that repository.
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  libera:
+    if: github.event.pull_request.merged == true && vars.MOTORE_CATENA == 'locale'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Avvia «Liberati»
+        env:
+          GH_TOKEN: ${{ secrets.LIBERATI_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::manca il segreto LIBERATI_TOKEN: lancia liberati.yml a mano"
+            exit 1
+          fi
+          gh api repos/Matleyx78/prova-orchestratore/actions/workflows/liberati.yml/dispatches -f ref=main

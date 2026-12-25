@@ -6,3 +6,7 @@ della macchina della catena (tecnigrafo#1174, G19): è montato come sottomodulo
 
 I pacchetti si chiamano `[PSN]`, le schede stanno in `docs/schede/`. Prova in
 locale: `python3 -m unittest discover -s tests -t .`.
+
+La serve la stessa macchina di `prova-orchestratore`: i workflow
+`ci-finita.yml`, `decisione.yml` e `riavvia.yml` usano gli script di quel
+repository, e `dopo-il-merge.yml` ne avvia `liberati.yml`.
